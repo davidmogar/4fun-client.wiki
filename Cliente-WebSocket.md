@@ -1,4 +1,4 @@
-Con el cliente REST desarrollado en el apartado anterior permitimos a los usuarios modificar la posición de sus personajes y enviar mensajes de texto, pero no disponen de un _feedback_ visual de lo que está sucediendo. Esto es algo intencionado, pues desde el primer momento quisimos tener un panel centralizado donde se mostraría el estado del _chat_. Esta parte del tutorial cubre la comunicación con el servidor mediante WebSockets así como el procesado de la respuesta. Sin embargo, dada la extensión del fichero y el uso de librerías gráficas no relacionadas directamente con el objetivo del tutorial, gran parte del código será obviado o comentado brevemente.
+Con el cliente REST desarrollado en el apartado anterior permitimos a los usuarios modificar la posición de sus personajes y enviar mensajes de texto, pero no disponen de un _feedback_ visual de lo que está sucediendo. Esto es algo intencionado, pues desde el primer momento quisimos tener un panel centralizado donde se mostraría el estado del _chat_. Esta parte del tutorial cubre la comunicación con el servidor mediante WebSockets así como el procesado de la respuesta. Sin embargo, dada la extensión del fichero y el uso de librerías gráficas no relacionadas directamente con el objetivo del tutorial, gran parte del código será comentado brevemente.
 
 ## 4fun-panel.js
 ![WebSockets logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)
@@ -52,7 +52,7 @@ function processAnswer(data) {
 }
 ```
 
-El primer paso será transformar la cadéna de texto recibida al formáto JSON, con el objetivo de trabajar más sencillamente con él. Después, en función de la acción recibida, invocaremos uno de los siguientes métodos.
+El primer paso será transformar la cadena de texto recibida al formato JSON, con el objetivo de trabajar más sencillamente con él. Después, en función de la acción recibida, invocaremos uno de los siguientes métodos.
 
 #### `processConnectAction(token, name)`
 Procesa una acción de conexión. Crea un objeto de tipo `Player` y almacena la tupla _token_ - jugador en el _hashmap_ que creamos anteriormente. Así mismo, escribe un mensaje en el _chat_ de la aplicación para informar de la conexión del jugador.
@@ -127,7 +127,7 @@ Antes de comenzar a definir el escenario por el cual se moverán los jugadores, 
 var stage, stageWidth, stageHeight, loader;
 ```
 
-Hecho esto, ya podremos crear la función `initializeStage`, la cual es la encargada de inicializar el _canvas_ definido en el fichero HTML y de cargar los _assets_ necesarios (véase sección de recursos). Su código es el siguiente:
+Hecho esto, ya podremos crear la función `initializeStage`, la cual es la encargada de inicializar el _canvas_ definido en el fichero HTML y de cargar los _assets_ necesarios (véase la sección de recursos). Su código es el siguiente:
 ``` javascript
 /**
  * Initializes the game stage.

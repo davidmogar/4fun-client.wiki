@@ -15,12 +15,17 @@ $(function() {
   /* Call move function if the user clicks over an arrow button */
   $('#down, #left, #right, #up').click(function() { move(this.id); });
 
-  /* Call move function if an arrow key is pressed or remove active class if released */
+  /*
+   * Call move function if an arrow key is pressed or remove active
+   * class if released-
+   */
   $(document).on('keydown keyup', function(e) {
-    var direction = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' }[event.keyCode];
+    var direction = { 37: 'left', 38: 'up', 39: 'right',
+            40: 'down' }[event.keyCode];
 
     if (typeof direction !== 'undefined') {
-      (event.type == 'keyup')? move(direction) : $('#' + direction).addClass('active');
+      (event.type == 'keyup')? move(direction) : $('#' + direction)
+              .addClass('active');
     } 
   });
 

@@ -47,3 +47,11 @@ Listen 8888
   Listen 443
 </IfModule>
 ```
+
+Con esto hecho, solamente nos restará habilitar el sitio que acabamos de definir y reiniciar el servidor Apache:
+```
+$ sudo a2ensite 4fun
+$ sudo service apache2 restart
+```
+
+## Estructura del proyecto

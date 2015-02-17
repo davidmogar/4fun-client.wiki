@@ -1,0 +1,1 @@
+![WebSockets logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)

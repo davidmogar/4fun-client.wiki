@@ -9,7 +9,10 @@ $ vim /var/www/4fun/htdocs/js/4fun-panel.js
 ```
 
 ``` javascript
-/* Define players hashmap. Keys will be the token received and values the player */
+/* 
+ * Define players hashmap. Keys will be the token received and
+ * values the player
+ */
 var players = {}
  
 $(function() {
@@ -70,7 +73,8 @@ function processConnectAction(token, name) {
     stage.addChild(player);
 
     var chat = $('#chat');
-    $('#chat').append('<p class="client-message">' + name + ' has been connected.</p>');
+    $('#chat').append('<p class="client-message">' + name +
+            ' has been connected.</p>');
     chat.scrollTop(chat[0].scrollHeight);
   }
 }
@@ -102,7 +106,8 @@ Si el jugador existe, añade el mensaje recibido al _chat_, anteponiendo el nomb
 function processSayAction(token, message) {
   if (token in players) {
     var chat = $('#chat');
-    chat.append('<p><span>' + players[token].playerName + ':</span>' + message + '</p>');
+    chat.append('<p><span>' + players[token].playerName +
+            ':</span>' + message + '</p>');
     chat.scrollTop(chat[0].scrollHeight);
   }
 }
@@ -225,7 +230,8 @@ La función encargada de la inicialización establecerá los valores por defecto
 Player.prototype.initialize = function(name) {
 
   /* Define player sprite */
-  var image = ['player-bald', 'player-beard', 'player-young'][Math.floor(Math.random() * 3)]; 
+  var image = ['player-bald', 'player-beard', 'player-young']
+          [Math.floor(Math.random() * 3)]; 
   var spriteSheet = new createjs.SpriteSheet({
     images: [loader.getResult(image)],
     frames: { width: 64, height: 64, regX: 0, regY: 0 },
@@ -243,9 +249,10 @@ Player.prototype.initialize = function(name) {
   this.width = 64;
   this.height = 64;
   this.x = Math.floor(Math.random() * (stageWidth - this.width));
-  this.y = Math.floor(Math.random() * (stageHeight - this.height - 50)); // -50 to avoid title panel
+  this.y = Math.floor(Math.random() * (stageHeight - this.height - 50));
   this.velocity = 60;
-  this.gotoAndStop(['down', 'left', 'right', 'up'][Math.floor(Math.random() * 4)]);
+  this.gotoAndStop(['down', 'left', 'right', 'up']
+          [Math.floor(Math.random() * 4)]);
   this.direction = '';
 }
 ```
@@ -266,7 +273,8 @@ Player.prototype.move = function(direction) {
 }
 
 /**
- * Halts the player in the current position. Not use stop as method name. Won't work.
+ * Halts the player in the current position. Not use stop as
+ * method name. Won't work.
  */
 Player.prototype.halt = function() {
   this.stop();
@@ -317,7 +325,10 @@ A continuación se puede ver el código completo del fichero:
 ``` javascript
 var stage, stageWidth, stageHeight, loader;
 
-/* Define players hashmap. Keys will be the token received and values the player */
+/* 
+ * Define players hashmap. Keys will be the token received and
+ * values the player
+ */
 var players = {}
  
 $(function() {
@@ -363,7 +374,8 @@ function processConnectAction(token, name) {
     stage.addChild(player);
 
     var chat = $('#chat');
-    $('#chat').append('<p class="client-message">' + name + ' has been connected.</p>');
+    $('#chat').append('<p class="client-message">' + name +
+            ' has been connected.</p>');
     chat.scrollTop(chat[0].scrollHeight);
   }
 }
@@ -387,7 +399,8 @@ function processMoveAction(token, direction) {
 function processSayAction(token, message) {
   if (token in players) {
     var chat = $('#chat');
-    chat.append('<p><span>' + players[token].playerName + ':</span>' + message + '</p>');
+    chat.append('<p><span>' + players[token].playerName +
+            ':</span>' + message + '</p>');
     chat.scrollTop(chat[0].scrollHeight);
   }
 }
@@ -475,7 +488,8 @@ Player.prototype.Sprite_initialize = Player.prototype.initialize;
 Player.prototype.initialize = function(name) {
 
   /* Define player sprite */
-  var image = ['player-bald', 'player-beard', 'player-young'][Math.floor(Math.random() * 3)]; 
+  var image = ['player-bald', 'player-beard', 'player-young']
+          [Math.floor(Math.random() * 3)]; 
   var spriteSheet = new createjs.SpriteSheet({
     images: [loader.getResult(image)],
     frames: { width: 64, height: 64, regX: 0, regY: 0 },
@@ -493,9 +507,10 @@ Player.prototype.initialize = function(name) {
   this.width = 64;
   this.height = 64;
   this.x = Math.floor(Math.random() * (stageWidth - this.width));
-  this.y = Math.floor(Math.random() * (stageHeight - this.height - 50)); // -50 to avoid title panel
+  this.y = Math.floor(Math.random() * (stageHeight - this.height - 50));
   this.velocity = 60;
-  this.gotoAndStop(['down', 'left', 'right', 'up'][Math.floor(Math.random() * 4)]);
+  this.gotoAndStop(['down', 'left', 'right', 'up']
+          [Math.floor(Math.random() * 4)]);
   this.direction = '';
 }
 
@@ -510,7 +525,8 @@ Player.prototype.move = function(direction) {
 }
 
 /**
- * Halts the player in the current position. Not use stop as method name. Won't work.
+ * Halts the player in the current position. Not use stop as
+ * method name. Won't work.
  */
 Player.prototype.halt = function() {
   this.stop();

@@ -1,0 +1,1 @@
+Este tutorial se centra en desarrollar dos clientes (uno REST y otro WebSocket) que se conecten al servidor creado en el tutorial alojado en el wiki del repositorio de [4fun-server](https://github.com/davidmogar/4fun-server), el cual puede ser accedido a través de [este enlace](https://github.com/davidmogar/4fun-server/wiki).

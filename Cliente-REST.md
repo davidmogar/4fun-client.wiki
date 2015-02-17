@@ -77,7 +77,35 @@ $('#name').on('keyup', function(event) {
 });
 ```
 
-El evento se disparará cuando pulsemos la tecla `ENTER` en el elemento `#name` y la levantemos. Al hacerlo, obtendremos el valor de este y, si no es vacío, realizaremos una petición get mediante jQuery a la url formada por la ruta parcial vista anteriormente y el nombre introducido por el usuario. Esto, como vimos en el tutorial dedicado al [servidor REST](https://github.com/davidmogar/4fun-server/wiki/Servidor-REST), devolverá el _token_ del usuario, el cual almacenaremos como paso previo a ocultar el panel de _login_ y mostrar los controles de usuario.
+El evento se disparará cuando pulsemos la tecla `ENTER` en el elemento `#name` y la levantemos. Al hacerlo, obtendremos el valor de este y, si no es vacío, realizaremos una petición `get` mediante jQuery a la url formada por la ruta parcial vista anteriormente y el nombre introducido por el usuario. Esto, como vimos en el tutorial dedicado al [servidor REST](https://github.com/davidmogar/4fun-server/wiki/Servidor-REST), devolverá el _token_ del usuario, el cual almacenaremos como paso previo a ocultar el panel de _login_ y mostrar los controles de usuario.
+
+El último evento que incluiremos en la función `onReady` será el encargado de enviar un mesaje de texto al servidor. Su código puede verse a continuación:
+
+``` javascript
+/* Send message on enter */
+$('#say').on('keyup', function(event) {
+  if (event.which == 13 && !event.shiftKey) {
+    var sayInput = $('#say');
+    $.post(url + token + '/say?message=' + sayInput.val());
+    sayInput.val('');
+  }
+});
+```
+
+Como puede verse, el código es similar al del evento anterior. La función _callback_ se disparará al soltar la tecla `ENTER`, momento en el cual obtendremos el valor del cuadro de texto `#say` y realizaremos una petición `post` a la url formada por la ruta parcial, el _token_ del usuario, la acción `say?message=` y el mensaje del usuario. Una vez enviada esta petición, borraremos el contenido del cuadro de texto.
+
+### Función `move`
+La última porción de código que nos queda definir es la función `move`, la cual se ocupa de realizar la petición `get` que solicita el movimiento del jugador, y de eliminar la clase `.active` que incluíamos anteriormente, para que el enlace no parezca presionado. El código de esta función es el siguiente:
+
+``` javascript
+/* Sends an ajax request to move the player in the specified direction */
+function move(direction) {
+  $.get(url + token + '/move/' + direction);
+
+  /* Remove active class on button. It is not pressed anymore */
+  $('#' + direction).removeClass('active');
+}
+```
 
 ### Código completo
 ``` javascript

@@ -55,3 +55,13 @@ $ sudo service apache2 restart
 ```
 
 ## Estructura del proyecto
+Como comentamos anteriormente, dispondremos de un sitio web para cada uno de los dos clientes que desarrollaremos. Los siguientes comandos crearán los directorios necesarios y dará permisos a nuestro usuario. Recordad modificar el texto `[TU_USUARIO]` con el nombre de vuestro usuario:
+
+```
+$ sudo mkdir /var/www/4fun
+$ sudo chown [TU_USUARIO]:[TU USUARIO] /var/www/4fun
+$ cd /var/www/4fun && mkdir htdocs logs
+$ cd htdocs && mkdir client panel
+$ mkdir client/css client/js
+$ mkdir panel/css panel/js panel/assets
+```

@@ -1,6 +1,6 @@
 Como se comentó durante el desarrollo del tutorial, algunos ficheros del proyecto no se definen pues quedan fuera del alcance inicial. Sin embargo, los mismos pueden ser descargados del repositorio para que todo funcione correctamente de igual manera que el proyecto original.
 
-# Obtención de los recursos desde Github
+## Obtención de los recursos desde Github
 ![Github logo](http://davidmogar.com/uploads/github/4fun/wiki/github.png)
 A continuación se muestran los comandos necesarios para actualizar el proyecto con los ficheros necesarios:
 ```

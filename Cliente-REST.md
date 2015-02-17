@@ -43,16 +43,39 @@ Este código define una _callback_ que se ejecutará al hacer click sobre cualqu
 ### Control de eventos de teclado
 Necesitaremos tres eventos de teclado en este cliente. El primero de ellos, cuyo código insertaremos en la función `onReady`, actuará sobre los enlaces de dirección al igual que hacíamos con el ratón:
 ``` javascript
-/* Call move function if an arrow key is pressed or remove active class if released */
+/*
+ * Call move function if an arrow key is pressed or remove active
+ * class if released-
+ */
 $(document).on('keydown keyup', function(e) {
-  var direction = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' }[event.keyCode];
+  var direction = { 37: 'left', 38: 'up', 39: 'right',
+          40: 'down' }[event.keyCode];
 
   if (typeof direction !== 'undefined') {
-    (event.type == 'keyup')? move(direction) : $('#' + direction).addClass('active');
+    (event.type == 'keyup')? move(direction) : $('#' + direction)
+            .addClass('active');
   } 
 });
 ```
 En este código escuchamos eventos del tipo `keydown` y `keyup`. Obtenemos una cadena de texto que determina la dirección de movimiento solicitada y que se obtiene a partir del código de la tecla pulsada (`event.keyCode`). Posteriormente, si la dirección es válida, solicitamos que el jugador se mueva llamando a la función `move` si el usuario a levantado el dedo de la tecla o, por el contrario, añadiremos la clase `.active` al enlace en el caso de que esté presionando, la cual añadirá un efecto que simulará una tecla presionada (véase el código CSS).
+
+A continuación definiremos la porción de código que controla la conexión con el servidor para obtener un _token_ de usuario. Este código deberá ser añadido nuevamente dentro de la función `onReady`:
+
+``` javascript
+/* Send the connection request on enter */
+$('#name').on('keyup', function(event) {
+  if (event.which == 13 && !event.shiftKey) {
+    var name = $('#name').val();
+    if (name != '') {
+      $.get(url + name, function(data) {
+        token = data.token;
+        $('#login').slideUp();
+        $('#controls').slideDown();
+      });
+    }
+  }
+});
+```
 
 ### Código completo
 ``` javascript

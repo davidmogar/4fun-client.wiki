@@ -77,6 +77,8 @@ $('#name').on('keyup', function(event) {
 });
 ```
 
+El evento se disparará cuando pulsemos la tecla `ENTER` en el elemento `#name` y la levantemos. Al hacerlo, obtendremos el valor de este y, si no es vacío, realizaremos una petición get mediante jQuery a la url formada por la ruta parcial vista anteriormente y el nombre introducido por el usuario. Esto, como vimos en el tutorial dedicado al [servidor REST](https://github.com/davidmogar/4fun-server/wiki/Servidor-REST), devolverá el _token_ del usuario, el cual almacenaremos como paso previo a ocultar el panel de _login_ y mostrar los controles de usuario.
+
 ### Código completo
 ``` javascript
 var url = 'http://156.35.95.69:3000/user/';

@@ -18,7 +18,6 @@ $ sudo vim /etc/apache2/sites-available/4fun.conf
 Nótese que nosotros hacemos uso del editor [vim](http://www.vim.org/), pero cualquier otro editor ([nano](http://www.nano-editor.org/), [emacs](http://www.gnu.org/software/emacs/), etc.) podría ser usado para crear el fichero. Tras abrirse el editor, introduciremos las siguientes lineas:
 ``` conf
 <VirtualHost *:8888>
-  ServerAdmin uo177507@uniovi.es
   DocumentRoot /var/www/4fun/htdocs
 
   Header set Access-Control-Allow-Origin "*"

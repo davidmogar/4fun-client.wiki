@@ -7,7 +7,7 @@ El tutorial entrará únicamente en detalle en el código JavaScript, quedando l
 
 El fichero más importante de este cliente es `4fun-client.js`, el cual crearemos y editaremos con el siguiente comando:
 ```
-$ vim /var/www/4fun/htdocs/js/4fun-client.js
+$ vim /var/www/4fun/htdocs/client/js/4fun-client.js
 ```
 
 Empezaremos definiendo el esqueleto básico del mismo, el cual puede verse a continuación:

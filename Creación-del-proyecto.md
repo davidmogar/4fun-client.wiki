@@ -47,12 +47,6 @@ Listen 8888
 </IfModule>
 ```
 
-Con esto hecho, solamente nos restará habilitar el sitio que acabamos de definir y reiniciar el servidor Apache:
-```
-$ sudo a2ensite 4fun
-$ sudo service apache2 restart
-```
-
 ## Estructura del proyecto
 Como comentamos anteriormente, dispondremos de un sitio web para cada uno de los dos clientes que desarrollaremos. Los siguientes comandos crearán los directorios necesarios y dará permisos a nuestro usuario. Recordad modificar el texto `[USUARIO]` con el nombre de vuestro usuario:
 
@@ -78,4 +72,12 @@ Tras ejecutar los comandos, tendremos una estructura como la siguiente:
     |       |-- css
     |       `-- js
     `-- logs
+```
+
+
+Con esto hecho, solamente nos restará activar el módulo `headers`, habilitar el sitio que acabamos de definir y reiniciar el servidor Apache:
+```
+$ sudo a2enmod headers
+$ sudo a2ensite 4fun
+$ sudo service apache2 restart
 ```

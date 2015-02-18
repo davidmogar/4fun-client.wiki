@@ -57,7 +57,7 @@ $(document).on('keydown keyup', function(e) {
   } 
 });
 ```
-En este código escuchamos eventos del tipo `keydown` y `keyup`. Obtenemos una cadena de texto que determina la dirección de movimiento solicitada y que se obtiene a partir del código de la tecla pulsada (`event.keyCode`). Posteriormente, si la dirección es válida, solicitamos que el jugador se mueva llamando a la función `move` si el usuario a levantado el dedo de la tecla o, por el contrario, añadiremos la clase `.active` al enlace en el caso de que esté presionando, la cual añadirá un efecto que simulará una tecla presionada (véase el código CSS).
+En este código escuchamos eventos del tipo `keydown` y `keyup`. Obtenemos una cadena de texto que determina la dirección de movimiento solicitada y que se obtiene a partir del código de la tecla pulsada (`event.keyCode`). Posteriormente, si la dirección es válida, solicitamos que el jugador se mueva llamando a la función `move` si el usuario ha levantado el dedo de la tecla o, por el contrario, añadiremos la clase `.active` al enlace en el caso de que esté presionando, la cual añadirá un efecto que simulará una tecla presionada (véase el código CSS).
 
 A continuación definiremos la porción de código que controla la conexión con el servidor para obtener un _token_ de usuario. Este código deberá ser añadido nuevamente dentro de la función `onReady`:
 

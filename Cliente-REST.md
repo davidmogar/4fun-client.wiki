@@ -163,5 +163,3 @@ function move(direction) {
   $('#' + direction).removeClass('active');
 }
 ```
-
-## Recursos

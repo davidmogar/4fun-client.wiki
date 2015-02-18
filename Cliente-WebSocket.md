@@ -5,7 +5,7 @@ Con el cliente REST desarrollado en el apartado anterior permitimos a los usuari
 
 La parte central de este fichero es, como podéis imaginar, la comunicación con el servidor para recibir actualizaciones de los usuarios. Empezaremos creando el fichero `4fun-panel.js` con el siguiente comando y, seguidamente, incluiremos el código mostrado:
 ```
-$ vim /var/www/4fun/htdocs/js/4fun-panel.js
+$ vim /var/www/4fun/htdocs/panel/js/4fun-panel.js
 ```
 
 ``` javascript

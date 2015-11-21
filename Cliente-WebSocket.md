@@ -1,7 +1,7 @@
 Con el cliente REST desarrollado en el apartado anterior permitimos a los usuarios modificar la posición de sus personajes y enviar mensajes de texto, pero no disponen de un _feedback_ visual de lo que está sucediendo. Esto es algo intencionado, pues desde el primer momento quisimos tener un panel centralizado donde se mostraría el estado del _chat_. Esta parte del tutorial cubre la comunicación con el servidor mediante WebSockets así como el procesado de la respuesta. Sin embargo, dada la extensión del fichero y el uso de librerías gráficas no relacionadas directamente con el objetivo del tutorial, gran parte del código será comentado brevemente.
 
 ## 4fun-panel.js
-![WebSockets logo](http://davidmogar.com/uploads/github/4fun/wiki/websockets.png)
+![WebSockets logo](http://davidmogar.leakedbits.com/uploads/github/4fun/wiki/websockets.png)
 
 La parte central de este fichero es, como podéis imaginar, la comunicación con el servidor para recibir actualizaciones de los usuarios. Empezaremos creando el fichero `4fun-panel.js` con el siguiente comando y, seguidamente, incluiremos el código mostrado:
 ```

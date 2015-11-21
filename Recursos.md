@@ -2,6 +2,7 @@ Como se comentó durante el desarrollo del tutorial, algunos ficheros del proyec
 
 ## Obtención de los recursos desde Github
 ![Github logo](http://davidmogar.leakedbits.com/uploads/github/4fun/wiki/github.png)
+
 A continuación se muestran los comandos necesarios para actualizar el proyecto con los ficheros necesarios:
 ```
 $ cd /var/www/4fun/htdocs

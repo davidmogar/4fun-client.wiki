@@ -1,7 +1,7 @@
 De igual manera que hicimos en el tutorial de [4fun-server](https://github.com/davidmogar/4fun-server), antes de comenzar a escribir los ficheros de los clientes, necesitaremos preparar nuestro equipo para que estos funcionen correctamente. En esta ocasión necesitaremos hacer uso de un servidor web que sirva los dos clientes que desarrollaremos.
 
 ## Apache y virtualhost
-![Ubuntu logo](http://davidmogar.com/uploads/github/4fun/wiki/ubuntu.png)
+![Ubuntu logo](http://davidmogar.leakedbits.com/uploads/github/4fun/wiki/ubuntu.png)
 
 El servidor web que hemos seleccionado es [Apache](http://httpd.apache.org/), el más extendido en entornos Linux. Su instalación desde [Ubuntu Server](http://www.ubuntu.com/download/server) se limita a ejecutar los siguientes comandos de manera ordenada:
 
